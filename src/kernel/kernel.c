@@ -1,4 +1,5 @@
 #include "libs/types.h"
+#include "drivers/vga.h"
 
 
 static void main(uint32_t mboot_magic, uint32_t mboot_info);

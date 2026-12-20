@@ -1,4 +1,7 @@
-static const int SIZE_X = 80;
-static const int SIZE_Y = 25;
+#include "vga.h"
+#include "libs/types.h"
 
-void putchar(char c, int x, int y)
+void vga_init(){
+    int cursor_x = 0;
+    int cursor_y = 0;
+}
