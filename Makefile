@@ -1,4 +1,4 @@
-NAME		= kernel
+NAME		= barelyboot
 VERSION		= 0.0.1
 
 GREEN  := \033[1;32m
@@ -14,6 +14,8 @@ LINKER		= $(SRC_DIR)/linker.ld
 BUILD_DIR	= bin
 ISO_DIR		= iso
 ISO_BOOT	= $(ISO_DIR)/boot
+DRIVERS_DIR	= $(INC_DIR)/drivers
+LIBS_DIR	= $(INC_DIR)/libs
 
 TARGET_ELF	= $(BUILD_DIR)/$(NAME).elf
 TARGET_ISO	= $(BUILD_DIR)/$(NAME).iso
@@ -47,8 +49,8 @@ LDFLAGS		= -T $(LINKER) --gc-sections -m elf_i386
 # -gc-sections			gc sections
 # -m elf_i386			forcing i386
 
-ASM_SRCS	= $(shell find $(BOOT_DIR) $(KERNEL_DIR) -name '*.asm' 2>/dev/null)
-C_SRCS		= $(shell find $(BOOT_DIR) $(KERNEL_DIR) -name '*.c' 2>/dev/null)
+ASM_SRCS	= $(shell find $(BOOT_DIR) $(KERNEL_DIR) $(DRIVERS_DIR) $(LIBS_DIR) -name '*.asm' 2>/dev/null)
+C_SRCS		= $(shell find $(BOOT_DIR) $(KERNEL_DIR) $(DRIVERS_DIR) $(LIBS_DIR) -name '*.c' 2>/dev/null)
 
 ASM_OBJS	= $(patsubst $(SRC_DIR)/%.asm,$(BUILD_DIR)/%.o,$(ASM_SRCS))
 C_OBJS		= $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(C_SRCS))
