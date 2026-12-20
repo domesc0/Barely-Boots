@@ -1,6 +1,10 @@
 NAME		= kernel
 VERSION		= 0.0.1
 
+GREEN  := \033[1;32m
+INVERT := \033[7;32m
+RESET  := \033[0m
+
 SRC_DIR		= src
 BOOT_DIR	= $(SRC_DIR)/boot
 KERNEL_DIR	= $(SRC_DIR)/kernel
@@ -54,6 +58,8 @@ DEPS		= $(C_OBJS:.o=.d)
 
 .PHONY: all iso run debug clean
 all: $(TARGET_ISO)
+	@printf '%b\n' "$(INVERT) everything success $(RESET)"
+
 iso: $(TARGET_ISO)
 
 run: all
@@ -64,11 +70,11 @@ debug: all
 
 clean:
 	rm -rf $(BUILD_DIR)
-	rm -f $(ISO_BOOT)/$(NAME).elf
+	rm -f $(ISO_BOOT)/$(NAME).bin $(ISO_BOOT)/$(NAME).elf
 
 $(TARGET_ISO): $(TARGET_ELF) $(ISO_BOOT)/grub/grub.cfg
 	@mkdir -p $(ISO_BOOT)
-	cp $(TARGET_ELF) $(ISO_BOOT)/$(NAME).elf
+	cp $(TARGET_ELF) $(ISO_BOOT)/$(NAME).bin
 	$(GRUB_MKRESCUE) -o $(TARGET_ISO) $(ISO_DIR)
 
 $(TARGET_ELF): $(OBJS) $(LINKER)
