@@ -1,7 +1,8 @@
 #include "drivers/vga.h"
 #include "libs/types.h"
-#include "libs/types.h"
-#include "../arch/gdt.h"
+#include "libs/error.h"
+#include "../arch/gdt/gdt.h"
+#include "../arch/idt/idt.h"
 
 static void main(uint32_t mboot_magic, uint32_t mboot_info);
 
@@ -10,9 +11,15 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
         return;
     }
     vga_init();
-    gdt_init();
-    vga_print("GDT OK", 0x0B);
+    vga_print("[   VGA OK   ]\n", 0x0A);
 
+    gdt_init();
+    vga_print("[   GDT OK   ]\n", 0x0A);
+
+    gdt_init();
+    vga_print("[   IDT OK   ]\n", 0x0A);
+
+    
 
     while(true){
         main(mboot_magic, mboot_info);

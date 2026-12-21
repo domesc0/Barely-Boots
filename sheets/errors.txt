@@ -1,0 +1,5 @@
+0   PANIC
+1   ALERT
+2   ERROR
+3   WARNI
+
