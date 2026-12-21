@@ -28,7 +28,6 @@ isr%1:
     jmp isr_common
 %endmacro
 
-; 0..31 CPU kivételek (IA-32)
 ISR_NOERRCODE 0         ; #DE Divide Error
 ISR_NOERRCODE 1         ; #DB Debug
 ISR_NOERRCODE 2         ; NMI Interrupt

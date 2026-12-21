@@ -1,6 +1,6 @@
 #include "idt.h"
 #include "libs/types.h"
-#include "libs/panic.h"
+#include "libs/error.h"
 
 
 static idt_entry_t idt[256];
@@ -90,5 +90,5 @@ void idt_init() {
 
 void exception_handler(registers_t* r) {
     (void)r;
-    panic("CPU exception from idt");
+    error("CPU exception from idt", 0);
 }

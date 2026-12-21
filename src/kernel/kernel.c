@@ -16,10 +16,10 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
     gdt_init();
     vga_print("[   GDT OK   ]\n", 0x0A);
 
-    gdt_init();
+    idt_init();
     vga_print("[   IDT OK   ]\n", 0x0A);
 
-    
+    __asm__ volatile ("int $0");
 
     while(true){
         main(mboot_magic, mboot_info);
@@ -29,6 +29,7 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
 static void main(uint32_t mboot_magic, uint32_t mboot_info) {
     unused(mboot_magic);
     unused(mboot_info);
+    
     
 
 
