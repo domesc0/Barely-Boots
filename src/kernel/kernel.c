@@ -1,6 +1,7 @@
 #include "drivers/vga.h"
 #include "libs/types.h"
 #include "libs/error.h"
+#include "libs/math/math.h"
 #include "../arch/gdt/gdt.h"
 #include "../arch/idt/idt.h"
 
@@ -19,7 +20,7 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
     idt_init();
     vga_print("[   IDT OK   ]\n", 0x0A);
 
-    __asm__ volatile ("int $0");
+
 
     while(true){
         main(mboot_magic, mboot_info);

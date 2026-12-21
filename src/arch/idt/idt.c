@@ -90,5 +90,5 @@ void idt_init() {
 
 void exception_handler(registers_t* r) {
     (void)r;
-    error("CPU exception from idt", 0);
+    error("CPU exception triggered by IDT", 0);
 }
