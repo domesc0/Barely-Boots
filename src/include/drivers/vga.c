@@ -13,6 +13,7 @@ void vga_outb(uint16_t port, uint8_t val) {
 void vga_init(){
     cursor_x = 0;
     cursor_y = 0;
+    vga_clear();
 }
 
 void vga_updatecursor(int x, int y) {
@@ -55,7 +56,8 @@ void vga_clear() {
             vga_putchar(' ', 0x00);
         }
     }
-    vga_init();
+    cursor_x = 0;
+    cursor_y = 0;
 }
 
 void vga_print(char* str, uint8_t color) {
