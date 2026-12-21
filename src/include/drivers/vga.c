@@ -33,11 +33,53 @@ void vga_putchar(char c, uint8_t color) {
         cursor_y++;
     }
 
+    if (cursor_y >= VGA_SIZE_Y) {       // placeholder for scrolling
+        cursor_x = 0;
+        cursor_y = 0;
+        //vga_scroll();
+    }
+
+    if (c == '\n') {                    // handle \n
+        cursor_y++;
+        cursor_x = 0;
+        
+    }
+
+
     vga_updatecursor(cursor_x, cursor_y);
 }
 
-void vga_write(char* str, uint8_t color) {
+void vga_clear() {
+    for (int cursor_y = 0; cursor_y <= VGA_SIZE_Y; cursor_y++){
+        for (int cursor_x = 0; cursor_x <= VGA_SIZE_X; cursor_x++){
+            vga_putchar(' ', 0x00);
+        }
+    }
+    vga_init();
+}
+
+void vga_print(char* str, uint8_t color) {
     for (size_t i = 0; str[i] != '\0'; i++) {
         vga_putchar(str[i], color);
     }
+}
+
+void vga_setcursor(int x, int y) {
+    cursor_x = x;
+    cursor_y = y;
+    vga_updatecursor(cursor_x, cursor_y);
+}
+
+
+void vga_scroll() {
+    for (int y = 1; y < VGA_SIZE_Y; y++){
+        for (int x = 0; x < VGA_SIZE_X; x++){
+            vga_buffer[(y - 1) * VGA_SIZE_X + x] = vga_buffer[y * VGA_SIZE_X + x];
+        }
+    }
+    int lastrow_start = (VGA_SIZE_Y - 1) * VGA_SIZE_X;
+    for (int x = 0; x < VGA_SIZE_X; x++){
+        vga_buffer[lastrow_start + x] = (uint16_t)' ' | ((uint16_t)VGA_GRAY << 8);
+    }
+    cursor_y = VGA_SIZE_Y - 1;
 }

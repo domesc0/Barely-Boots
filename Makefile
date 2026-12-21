@@ -60,7 +60,7 @@ DEPS		= $(C_OBJS:.o=.d)
 
 .PHONY: all iso run debug clean
 all: $(TARGET_ISO)
-	@printf '%b\n' "$(INVERT) everything success $(RESET)"
+	@printf '%b\n' "$(INVERT) EVERYTHING SUCCESSFULLY COMPILED $(RESET)"
 
 iso: $(TARGET_ISO)
 
