@@ -1,7 +1,7 @@
 #include "panic.h"
 #include "drivers/vga.h"
 
-void panic(char* message) {
+void panic(const char* message) {
     vga_init();
     vga_clear();
     vga_print("\n", 0X0C);

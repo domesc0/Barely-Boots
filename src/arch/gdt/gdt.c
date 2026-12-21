@@ -17,7 +17,7 @@ static void gdt_set_gate(int num, uint32_t base, uint32_t limit, uint8_t access,
     gdt[num].access         = access;
 }
 
-void gdt_init() {
+int gdt_init() {
     gp.limit = (sizeof(struct gdt_entry) * 5) - 1;
     gp.base  = (uint32_t)&gdt;
 
@@ -28,4 +28,6 @@ void gdt_init() {
     gdt_set_gate(4, 0, 0xFFFFFFFF, 0xF2, 0xCF); // User data   (0x20)
 
     gdt_flush((uint32_t)&gp);
+
+    return 0;
 }

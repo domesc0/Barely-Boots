@@ -48,7 +48,7 @@ void idt_setgate(uint8_t vector, void* isr, uint8_t flags) {
     idt[vector].isr_high   = (addr >> 16) & 0xFFFF;
 }
 
-void idt_init() {
+int idt_init() {
     idtr.base  = (uint32_t)&idt[0];
     idtr.limit = sizeof(idt) - 1;
 
@@ -86,6 +86,8 @@ void idt_init() {
     idt_setgate(31, isr0, 0x8E);
 
     __asm__ volatile ("lidt %0" : : "m"(idtr));
+
+    return 0;
 }
 
 void exception_handler(registers_t* r) {

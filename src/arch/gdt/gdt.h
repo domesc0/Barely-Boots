@@ -17,6 +17,6 @@ struct gdt_ptr {
     uint32_t    base;
 } __attribute__((packed));
 
-void gdt_init(void);
+int gdt_init(void);
 
 #endif

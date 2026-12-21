@@ -16,11 +16,11 @@
 #define VGA_GRAY    0x07
 
 void vga_outb(uint16_t port, uint8_t val);
-void vga_init(void);
+int vga_init(void);
 void vga_updatecursor(int x, int y);
 void vga_putchar(char c, uint8_t color);
 void vga_clear(void);
-void vga_print(char* str, uint8_t color);
+void vga_print(const char* str, uint8_t color);
 void vga_setcursor(int x, int y);
 void vga_scroll(void);
 

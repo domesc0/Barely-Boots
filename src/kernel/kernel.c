@@ -5,20 +5,19 @@
 #include "../arch/gdt/gdt.h"
 #include "../arch/idt/idt.h"
 
+typedef int (*init_fn_t)(void);
+
 static void main(uint32_t mboot_magic, uint32_t mboot_info);
+static void tryinit(const char *name, init_fn_t fn);
 
 void init(uint32_t mboot_magic, uint32_t mboot_info) {
     if (mboot_magic != 0x2BADB002U) {               // validate multiboot magic (ref boot.asm MBOOT_MAGIC)
-        return;
+        error("MBOOT MAGIC DOESNT MACH", 0);
     }
-    vga_init();
-    vga_print("[   VGA OK   ]\n", 0x0A);
 
-    gdt_init();
-    vga_print("[   GDT OK   ]\n", 0x0A);
-
-    idt_init();
-    vga_print("[   IDT OK   ]\n", 0x0A);
+    tryinit("VGA", vga_init);
+    tryinit("GDT", gdt_init);
+    tryinit("IDT", idt_init);
 
 
 
@@ -27,11 +26,25 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
     }
 }
 
+static void tryinit(const char *name, init_fn_t fn) {
+    if (!fn) {
+        error(name, 0);
+        return;
+    }
+
+    int rc = fn();
+    if (rc != 0) {
+        error(name, rc);
+        return;
+    }
+
+    vga_print("[   OK   ] ", 0x0B);
+    vga_print(name, 0x0A);
+    vga_print("\n", 0x0A);
+}
+
 static void main(uint32_t mboot_magic, uint32_t mboot_info) {
     unused(mboot_magic);
     unused(mboot_info);
-    
-    
-
-
 }
+

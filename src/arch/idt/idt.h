@@ -3,6 +3,7 @@
 
 #include "libs/types.h"
 
+
 typedef struct {
     uint16_t isr_low;
     uint16_t kernel_cs;
@@ -23,7 +24,7 @@ typedef struct {
     uint32_t eip, cs, eflags;
 } registers_t;
 
-void idt_init(void);
+int idt_init(void);
 void exception_handler(registers_t* r);
 
 #endif

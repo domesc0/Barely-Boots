@@ -10,10 +10,11 @@ void vga_outb(uint16_t port, uint8_t val) {
     __asm__ volatile ("outb %0, %1" : : "a"(val), "Nd"(port));
 }
 
-void vga_init(){
+int vga_init(){
     cursor_x = 0;
     cursor_y = 0;
     vga_clear();
+    return 0;
 }
 
 void vga_updatecursor(int x, int y) {
@@ -60,7 +61,7 @@ void vga_clear() {
     cursor_y = 0;
 }
 
-void vga_print(char* str, uint8_t color) {
+void vga_print(const char* str, uint8_t color) {
     for (size_t i = 0; str[i] != '\0'; i++) {
         vga_putchar(str[i], color);
     }
