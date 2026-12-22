@@ -1,7 +1,7 @@
 #include "error.h"
 #include "panic.h"
 #include "drivers/vga.h"
-#include "string/string.h"
+#include "../string/string.h"
 
 void error(const char* message, int level) {
     switch (level) {

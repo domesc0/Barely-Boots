@@ -1,6 +1,6 @@
 #include "idt.h"
 #include "libs/types.h"
-#include "libs/error.h"
+#include "libs/error/error.h"
 
 
 static idt_entry_t idt[256];

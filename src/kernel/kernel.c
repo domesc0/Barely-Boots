@@ -1,7 +1,7 @@
 #include "kernel.h"
 #include "drivers/vga.h"
 #include "libs/types.h"
-#include "libs/error.h"
+#include "libs/error/error.h"
 #include "libs/math/math.h"
 #include "libs/string/string.h"
 #include "../arch/gdt/gdt.h"
