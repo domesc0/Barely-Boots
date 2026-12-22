@@ -44,6 +44,9 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
         vga_print("\n", 0x00);
     }
 
+    error("testerror", 1);
+    error("testwarn", 2);
+
     while(true){
         main(mboot_magic, mboot_info);
     }

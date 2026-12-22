@@ -1,6 +1,6 @@
 0   PANIC
-1   ALERT
-2   ERROR
-3   WARNI
+1   ERROR
+2   WARNI
+3   OK
 
 E_BADMAGIC          00
