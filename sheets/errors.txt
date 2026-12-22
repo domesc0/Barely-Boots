@@ -3,3 +3,4 @@
 2   ERROR
 3   WARNI
 
+E_BADMAGIC          00

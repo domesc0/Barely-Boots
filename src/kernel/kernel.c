@@ -2,6 +2,7 @@
 #include "libs/types.h"
 #include "libs/error.h"
 #include "libs/math/math.h"
+#include "libs/string/string.h"
 #include "../arch/gdt/gdt.h"
 #include "../arch/idt/idt.h"
 
@@ -11,14 +12,20 @@ static void main(uint32_t mboot_magic, uint32_t mboot_info);
 static void tryinit(const char *name, init_fn_t fn);
 
 void init(uint32_t mboot_magic, uint32_t mboot_info) {
-    if (mboot_magic != 0x2BADB002U) {               // validate multiboot magic (ref boot.asm MBOOT_MAGIC)
+    if (mboot_magic != 0x2BADB002U) {
         error("MBOOT MAGIC DOESNT MACH", 0);
     }
+
 
     tryinit("VGA", vga_init);
     tryinit("GDT", gdt_init);
     tryinit("IDT", idt_init);
 
+    int a = 42;
+    const char *b = " test";
+
+    const char *a_str = itoa(a);
+    vga_print(str_join(a_str, b), 0x0F);
 
 
     while(true){

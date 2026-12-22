@@ -20,6 +20,11 @@ void panic(const char* message) {
     vga_print("Error message: ", 0x0C);
     vga_print(message, 0x0F);
 
+    vga_print("\n", 0x00);
+
+    vga_print("Errno: ", 0x0C);
+    vga_print(message, 0x0F);
+
     while (1) {
         __asm__ volatile ("hlt");
     }
