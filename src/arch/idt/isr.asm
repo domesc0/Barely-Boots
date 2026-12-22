@@ -85,3 +85,41 @@ isr_common:
     popa
     add esp, 8
     iret
+
+extern pit_handler
+
+%macro IRQ 2
+global irq%1
+irq%1:
+    push dword 0
+    push dword %2
+    jmp irq_common
+%endmacro
+
+IRQ 0, 32
+
+irq_common:
+    pusha
+    mov ax, ds
+    push eax
+
+    mov ax, 0x10
+    mov ds, ax
+    mov es, ax
+    mov fs, ax
+    mov gs, ax
+
+    call pit_handler
+
+    mov al, 0x20
+    out 0x20, al
+
+    pop eax
+    mov ds, ax
+    mov es, ax
+    mov fs, ax
+    mov gs, ax
+
+    popa
+    add esp, 8
+    iretd

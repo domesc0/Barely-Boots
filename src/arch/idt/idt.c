@@ -39,6 +39,8 @@ extern void isr29();
 extern void isr30();
 extern void isr31();
 
+extern void irq0();
+
 void idt_setgate(uint8_t vector, void* isr, uint8_t flags) {
     uint32_t addr = (uint32_t)isr;
     idt[vector].isr_low    = addr & 0xFFFF;
@@ -84,6 +86,8 @@ int idt_init() {
     idt_setgate(29, isr0, 0x8E);
     idt_setgate(30, isr0, 0x8E);
     idt_setgate(31, isr0, 0x8E);
+
+    idt_setgate(32, irq0, 0x8E);
 
     __asm__ volatile ("lidt %0" : : "m"(idtr));
 

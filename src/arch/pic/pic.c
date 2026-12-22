@@ -51,7 +51,7 @@ void pic_eoi(uint8_t irq) {
     io_outb(PICM_COM, PIC_EOI);
 }
 
-void pic_setmask(uint8_t irq) {
+int pic_setmask(uint8_t irq) {
     uint16_t port = 0;
     uint8_t bit = 0;
     if (irq < 8) {
@@ -65,9 +65,11 @@ void pic_setmask(uint8_t irq) {
     mask = io_inb(port);
     mask = mask | (1u << bit);
     io_outb(port, mask);
+    io_wait();
+    return 0;
 }
 
-void pic_clearmask(uint8_t irq) {
+int pic_clearmask(uint8_t irq) {
     uint16_t port = 0;
     uint8_t bit = 0;
     if (irq < 8) {
@@ -81,4 +83,6 @@ void pic_clearmask(uint8_t irq) {
     mask = io_inb(port);
     mask = mask & ~(1u << bit);
     io_outb(port, mask);
+    io_wait();
+    return 0;
 }

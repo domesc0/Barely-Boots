@@ -7,7 +7,7 @@
 #include "../arch/gdt/gdt.h"
 #include "../arch/idt/idt.h"
 #include "../arch/pic/pic.h"
-
+#include "../arch/pit/pit.h"
 
 
 
@@ -47,11 +47,31 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
 
     rc = pic_remap();
     if (rc != 0) {
-        error(str_join_int("Error in PIC init, returned ", rc), 0);
+        error(str_join_int("Error in PIC remap, returned ", rc), 0);
     } else {
         vga_print("[   OK   ] Programmable Interrupt Controller", 0x0A);
         vga_print("\n", 0x00);
     }
+
+    rc = pit_init(100);
+    if (rc != 0) {
+        error(str_join_int("Error in PIT init, returned ", rc), 0);
+    } else {
+        vga_print("[   OK   ] Programmable Interval Timer", 0x0A);
+        vga_print("\n", 0x00);
+    }
+ 
+    rc = pic_clearmask(0);
+    if (rc != 0) {
+        error(str_join_int("Error in PIC clearmask, returned ", rc), 0);
+    } else {
+        vga_print("[   OK   ] PIC Mask Cleared", 0x0A);
+        vga_print("\n", 0x00);
+    }
+
+
+
+
 
     vga_print("======================", 0x0B);
     vga_print("\n", 0x00);
@@ -59,6 +79,9 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
     vga_print("\n", 0x00);
     vga_print("======================", 0x0B);
     vga_print("\n", 0x00);
+
+
+    asm volatile ("sti");
 
     while(true){
         main(mboot_magic, mboot_info);
@@ -70,5 +93,5 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
 void main(uint32_t mboot_magic, uint32_t mboot_info) {
     unused(mboot_magic);
     unused(mboot_info);
-}
 
+}

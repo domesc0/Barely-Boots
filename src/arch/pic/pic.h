@@ -19,7 +19,7 @@
 int pic_remap(void);
 void pic_eoi(uint8_t irq);
 
-void pic_setmask(uint8_t irq);
-void pic_clearmask(uint8_t irq);
+int pic_setmask(uint8_t irq);
+int pic_clearmask(uint8_t irq);
 
 #endif
