@@ -1,5 +1,5 @@
 #include "kernel.h"
-#include "drivers/vga.h"
+#include "drivers/vga/vga.h"
 #include "libs/types.h"
 #include "libs/error/error.h"
 #include "libs/math/math.h"

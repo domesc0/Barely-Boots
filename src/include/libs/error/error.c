@@ -1,6 +1,6 @@
 #include "error.h"
 #include "panic.h"
-#include "drivers/vga.h"
+#include "drivers/vga/vga.h"
 #include "../string/string.h"
 
 void error(const char* message, int level) {

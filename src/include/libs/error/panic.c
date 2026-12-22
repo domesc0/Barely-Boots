@@ -1,5 +1,5 @@
 #include "panic.h"
-#include "drivers/vga.h"
+#include "drivers/vga/vga.h"
 
 void panic(const char* message) {
     vga_init();
