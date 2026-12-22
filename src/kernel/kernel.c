@@ -1,3 +1,4 @@
+#include "kernel.h"
 #include "drivers/vga.h"
 #include "libs/types.h"
 #include "libs/error.h"
@@ -6,9 +7,7 @@
 #include "../arch/gdt/gdt.h"
 #include "../arch/idt/idt.h"
 
-typedef int (*init_fn_t)(void);
 
-static void main(uint32_t mboot_magic, uint32_t mboot_info);
 
 void init(uint32_t mboot_magic, uint32_t mboot_info) {
     int rc;
@@ -44,8 +43,12 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
         vga_print("\n", 0x00);
     }
 
-    error("testerror", 1);
-    error("testwarn", 2);
+    vga_print("======================", 0x0B);
+    vga_print("\n", 0x00);
+    vga_print("WELCOME TO BARELYBOOTS", 0x0B);
+    vga_print("\n", 0x00);
+    vga_print("======================", 0x0B);
+    vga_print("\n", 0x00);
 
     while(true){
         main(mboot_magic, mboot_info);
@@ -54,7 +57,7 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
 
 
 
-static void main(uint32_t mboot_magic, uint32_t mboot_info) {
+void main(uint32_t mboot_magic, uint32_t mboot_info) {
     unused(mboot_magic);
     unused(mboot_info);
 }
