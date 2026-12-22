@@ -6,6 +6,8 @@
 #include "libs/string/string.h"
 #include "../arch/gdt/gdt.h"
 #include "../arch/idt/idt.h"
+#include "../arch/pic/pic.h"
+
 
 
 
@@ -40,6 +42,14 @@ void init(uint32_t mboot_magic, uint32_t mboot_info) {
         error(str_join_int("Error in IDT init, returned ", rc), 0);
     } else {
         vga_print("[   OK   ] Interrupt Descriptor Table", 0x0A);
+        vga_print("\n", 0x00);
+    }
+
+    rc = pic_remap();
+    if (rc != 0) {
+        error(str_join_int("Error in PIC init, returned ", rc), 0);
+    } else {
+        vga_print("[   OK   ] Programmable Interrupt Controller", 0x0A);
         vga_print("\n", 0x00);
     }
 

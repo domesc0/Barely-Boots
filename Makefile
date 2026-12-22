@@ -27,7 +27,7 @@ AS			= nasm
 GRUB_MKRESCUE = grub-mkrescue
 QEMU		= qemu-system-i386
 
-CFLAGS		= -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-stack-protector -mno-sse -mno-mmx -Wall -Wextra -Werror -g -O2 -I$(INC_DIR) -MMD -MP
+CFLAGS		= -m32 -ffreestanding -nostdlib -fno-pie -fno-pic -fno-stack-protector -mno-sse -mno-mmx -Wall -Wextra -Werror -g -I$(INC_DIR) -MMD -MP
 # -m32					32-bit IA-32 mode
 # -ffreestanding		no host OS, no standard libc
 # -nostdlib				no linked libc

@@ -1,14 +1,13 @@
 #include "vga.h"
 #include "libs/types.h"
+#include "libs/io/io.h"
 
 static uint16_t cursor_x = 0;
 static uint16_t cursor_y = 0;
 static uint16_t* const vga_buffer = (uint16_t*)VGA_ADDR;
 
 
-void vga_outb(uint16_t port, uint8_t val) {
-    __asm__ volatile ("outb %0, %1" : : "a"(val), "Nd"(port));
-}
+
 
 int vga_init(){
     cursor_x = 0;
@@ -20,10 +19,10 @@ int vga_init(){
 void vga_updatecursor(int x, int y) {
     uint16_t pos = y * VGA_SIZE_X + x;
 
-    vga_outb(0x3D4, 0x0F);
-    vga_outb(0x3D5, (uint8_t)(pos & 0xFF));
-    vga_outb(0x3D4, 0x0E);
-    vga_outb(0x3D5, (uint8_t)((pos >> 8) & 0xFF));
+    io_outb(0x3D4, 0x0F);
+    io_outb(0x3D5, (uint8_t)(pos & 0xFF));
+    io_outb(0x3D4, 0x0E);
+    io_outb(0x3D5, (uint8_t)((pos >> 8) & 0xFF));
 }
 
 void vga_putchar(char c, uint8_t color) {
